@@ -59,7 +59,7 @@
       image.hidden=featured||!source;
       if(!featured&&source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
       const visit=preview.querySelector('#preview-link');
-      visit.href=featured?'https://www.grinddistrict.app/':c.href; visit.textContent=featured?'Play Grind District ↗':'Open project ↗';
+      visit.href=featured?'https://www.grinddistrict.app/':c.href; visit.firstChild.textContent=featured?'Play Grind District ':'Open project ';
       preview.showModal();
     }));
   }
