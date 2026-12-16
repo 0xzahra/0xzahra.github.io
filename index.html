@@ -1,50 +1,58 @@
-<!doctype html><html lang="en" class="loading"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZAHRAH — people, words, onchain</title>
-<meta name="description" content="ZAHRAH (0xarewah) — Web3 Content Creator, Community Manager, AI Product Builder, Writing Lead.">
-<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}})()</script>
-<link rel="stylesheet" href="css/style.css"></head><body>
-
-<div id="loader" aria-hidden="true"><pre id="boot"></pre><div class="count"><span id="pct">000</span>%</div><div class="bar"><i id="barI"></i></div></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
-<canvas id="rain" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="hud"><a href="#top" class="mag" data-mag>0x<b>zahra</b></a><span class="mono status"><i></i> online · remote</span><a href="#contact" class="mag mono" data-mag>[ say gm ]</a></header>
-
-<!-- persistent avatar stage, moved by scroll -->
-<div id="stage" aria-hidden="false">
- <div class="avatar" id="avatar" role="img" aria-label="ZAHRAH: chibi chrome-faced character in a red leather jacket holding a magic 8-ball">
-  <div class="glow"></div>
-  <img class="layer body" data-img="body" alt="">
-  <div class="layer head" id="head"><img data-img="head" alt="">
-   <div class="shine"></div>
-   <i class="eye e1"><b></b><b></b><b></b><span class="spin">✦</span></i>
-   <i class="eye e2"><b></b><b></b><b></b><span class="spin">✦</span></i>
-  </div>
-  <button class="layer ball" id="ball" aria-label="Shake the magic 8-ball"><img data-img="ball" alt=""><span class="answer" id="answer">SIGNS<br>POINT<br>TO YES</span></button>
-  <div class="glitch g1"></div><div class="glitch g2"></div>
- </div>
- <p class="hint mono" id="hint">↖ click the 8-ball</p>
-</div>
-
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zahrah — Builder &amp; storyteller</title>
+<meta name="description" content="Zahra Usman (0xarewah) builds digital products and writes for Web3 communities. Explore Grind District, selected projects, and her portfolio.">
+<meta name="theme-color" content="#101914">
+<meta property="og:title" content="Zahrah — Builder &amp; storyteller">
+<meta property="og:image" content="https://0xzahra.github.io/img/portraits/zahrah-cap.webp">
+<link rel="canonical" href="https://0xzahra.github.io/">
+<link rel="stylesheet" href="css/portfolio-v3.css">
+<script src="js/portfolio-v3.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#build">Skip to selected work</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-head"><a class="wordmark" href="#top">0x<span>zahra</span><b>.</b></a>
+<nav aria-label="Portfolio navigation"><a href="#build">Work</a><a href="#roles">About</a><a href="#contact">Contact</a></nav>
+<button class="theme" type="button" aria-label="Switch to light theme" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button></header>
 <main id="top">
- <section class="hero">
-  <h1 class="kinetic" aria-label="ZAHRAH"><span>Z</span><span>A</span><span>H</span><span>R</span><span>A</span><span>H</span></h1>
-  <p class="mono tagline"><span id="typed"></span><i class="caret"></i></p>
-  <p class="scroll mono">scroll ↓ it takes a minute</p>
+
+ <section class="hero wrap" aria-labelledby="hero-title">
+ <div class="hero-copy">
+  <p class="eyebrow"><i></i> ZAHRA USMAN <span> / </span> KANO, NIGERIA</p>
+  <h1 id="hero-title">Zahrah<span>.</span><br><em>Builder &amp;<br>storyteller.</em></h1>
+  <p class="hero-desc">I build digital products and write about the people, ideas and communities shaping what comes next.</p>
+  <div class="links"><a class="btn solid" href="#build">Explore my work <b aria-hidden="true">↓</b></a><a class="btn" href="#contact">Get in touch <b aria-hidden="true">↗</b></a></div>
+ </div>
+ <div class="hero-art">
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+  <figure class="portrait hero-portrait"><img src="img/portraits/zahrah-seated.webp" alt="Zahrah seated in green and white Grind District apparel" width="1034" height="1390" fetchpriority="high"></figure>
+  <span class="figure-note mono" aria-hidden="true">01 / 03 <b>✦</b></span>
+ </div>
+ <p class="hero-index mono"><span>PORTFOLIO / 01</span><span>Scroll to explore ↓</span></p>
  </section>
 
- <section class="beats" id="roles">
-  <div class="beat"><p class="mono k">01 / Writing Lead</p><h2>I write <em>Web3</em><br>into words.</h2><p class="mono s">Content Writing · narrative tuned on 𝕏 engagement data</p></div>
+ <section class="about wrap" id="roles" aria-labelledby="about-title">
+ <div class="about-art"><figure class="portrait"><img src="img/portraits/zahrah-close.webp" alt="Close-up portrait of Zahrah in a green hijab" width="1100" height="1100" loading="lazy"></figure><span class="figure-note mono" aria-hidden="true">02 / 03 <b>✦</b></span></div>
+ <div class="about-copy"><p class="eyebrow">01 / ABOUT</p><h2 id="about-title">How I <em>work.</em></h2><div class="beats">
+  <div class="beat"><p class="mono k">01 / Writing Lead</p><h2>I write <em>Web3</em><br>into words.</h2><p class="mono s">Editorial and educational writing for Web3 audiences</p></div>
   <div class="beat"><p class="mono k">02 / Community</p><h2>I gather <em>people</em><br>onchain.</h2><p class="mono s">Community Management · Discord · forums · Telegram</p></div>
   <div class="beat"><p class="mono k">03 / NFT Art</p><h2>I make <em>art</em><br>that mints.</h2><p class="mono s">NFT Art · onchain creative work</p></div>
-  <div class="beat"><p class="mono k">04 / AI Product Builder</p><h2>I ship <em>agents</em><br>that earn.</h2><p class="mono s">AI Product Building · built a live autonomous agent from scratch</p></div>
- </section>
+  <div class="beat"><p class="mono k">04 / AI Product Builder</p><h2>I build <em>AI agents</em><br>and products.</h2><p class="mono s">AI Product Building · built a live autonomous agent from scratch</p></div>
+ </div></div></section>
 
- <section class="reel" id="build">
+ <section class="reel wrap" id="build" aria-labelledby="work-title">
+ <p class="eyebrow">02 / PORTFOLIO</p><h2 id="work-title">Selected <em>work.</em></h2>
+ <div class="work-tools" hidden aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="all">All projects</button><button type="button" aria-pressed="false" data-filter="apps">Apps &amp; games</button><button type="button" aria-pressed="false" data-filter="agents">AI &amp; on-chain</button></div>
   <div class="reel-track">
-   <div class="panel intro"><p class="mono k">proof of work</p><h2>ArewaOS<br><em>is live.</em></h2><p class="s">An autonomous AI agent I built from a smartphone — verified on-chain, featured by Virtuals, earning real revenue.</p><p class="mono drag">→ keep scrolling</p></div>
-   <a class="panel p" data-project="grind-district" href="https://grinddistrict.vercel.app" target="_blank" rel="noopener"><img class="pv" loading="lazy" src="img/previews/grind-district-gameplay.webp" alt="Grind District gameplay: player avatar in the 3D city plaza at night" width="640" height="400"><span class="mono badge">Browser game</span><h3>Grind District</h3><p class="mono">Build skills. Create proof. A free life-simulation game to explore a city, practise career skills, and build your CV and portfolio. ↗</p></a>
+
+   <a class="panel p featured" data-project="grind-district" href="https://www.grinddistrict.app/" target="_blank" rel="noopener">
+ <div class="district-art" aria-hidden="true"><i></i><i></i><i></i><span>G<span>D</span></span><small>BUILD. EARN. OWN.</small></div>
+ <div class="featured-copy"><span class="mono badge">FEATURED / BROWSER GAME</span><h3>Grind District</h3><p>Explore a free 3D city, try career skills and practise with play money. Build a CV from what you learn.</p><span class="feature-link">Play Grind District ↗</span></div></a>
+ <button class="btn work-detail" type="button" data-detail hidden>About Grind District ↗</button>
    <a class="panel p" href="https://app.virtuals.io/acp/agent/019e9392-b91c-75fe-bb14-a12e8ffb7561" target="_blank" rel="noopener"><img class="pv" loading="lazy" src="img/previews/arewaos-agent.svg" alt="ArewaOS Agent preview" width="640" height="400"><span class="mono badge">Virtuals Protocol</span><h3>ArewaOS Agent</h3><p class="mono">Autonomous AI agent live on Base · ERC-8004 ID 55166 ↗</p></a>
    <a class="panel p" href="https://app.virtuals.io/virtuals/98791" target="_blank" rel="noopener"><img class="pv" loading="lazy" src="img/previews/equitylens.svg" alt="EquityLens preview" width="640" height="400"><span class="mono badge">Virtuals Protocol</span><h3>EquityLens</h3><p class="mono">AI intelligence agent for tokenized stocks · shows its reasoning with a confidence score · $EQLENS on Robinhood Chain ↗</p></a>
    <a class="panel p" href="https://github.com/Virtual-Protocol/acp-cli-demos/pull/3" target="_blank" rel="noopener"><img class="pv" loading="lazy" src="img/previews/virtuals-pr3.svg" alt="Virtuals PR #3 preview" width="640" height="400"><span class="mono badge">Merged</span><h3>Virtuals PR #3</h3><p class="mono">Merged into the official acp-cli-demos repo ↗</p></a>
@@ -55,17 +63,17 @@
   </div>
  </section>
 
- <section class="ascii-sec">
-  <canvas id="ascii" aria-hidden="true"></canvas>
+ <section class="ascii-sec wrap">
+
   <div class="ascii-copy"><p class="mono k">skills learned by building, not school</p>
    <p class="marquee"><span>Git / GitHub · Agent deployment on Base · ACP Marketplace · Trading engines · Content automation · Smart contract analysis · Multi-chain wallets · Notion · HF · GitBook · MCP · Prompt engineering · Narrative writing · </span><span aria-hidden="true">Git / GitHub · Agent deployment on Base · ACP Marketplace · Trading engines · Content automation · Smart contract analysis · Multi-chain wallets · Notion · HF · GitBook · MCP · Prompt engineering · Narrative writing · </span></p>
    <blockquote>“Most people use Virtuals agents. I built one from scratch, contributed back to the protocol, got recognized by the team, then built an entire business around it.”</blockquote>
   </div>
  </section>
 
- <section class="shop" id="shop">
+ <section class="shop wrap" id="shop">
   <p class="mono k">shop / tools I made</p>
-  <h2 class="shop-h">Take the <em>kit.</em></h2>
+  <h2 class="shop-h">Tools I <em>made.</em></h2>
   <div class="shop-grid">
    <article class="prod" data-product="sakandire">
     <img class="pv" loading="lazy" src="img/previews/sakandire.svg" alt="Sakandire free study app on Selar" width="640" height="400"><p class="mono tag">SS1–SS3 · WAEC / NECO / JAMB</p>
@@ -92,12 +100,15 @@
   <div class="shop-store"><a class="mag btn solid" data-mag href="https://ivxvzvpyybpdxtcoimoh.supabase.co/functions/v1/go?l=store&amp;s=pf" target="_blank" rel="noopener"><span>Visit my Selar store</span></a></div>
  </section>
 
- <section class="contact" id="contact">
-  <p class="mono k">ask the 8-ball: should we work together?</p>
-  <h2 class="big"><span>SIGNS</span> <span>POINT</span> <span><em>TO YES</em></span></h2>
+ <section class="contact wrap" id="contact">
+ <div class="contact-art"><figure class="portrait"><img src="img/portraits/zahrah-cap.webp" alt="Zahrah in a white Grind District cap and green hijab" width="1100" height="1100" loading="lazy"></figure><span class="figure-note mono" aria-hidden="true">03 / 03 <b>✦</b></span></div>
+ <div class="contact-copy">
+  <p class="eyebrow">03 / CONTACT</p>
+  <h2>Let’s make<br><em>something.</em></h2>
   <div class="links">
    <a class="mag btn" data-mag href="https://x.com/0xarewah" target="_blank" rel="noopener"><span>DM on X</span></a>
-   <a class="mag btn" data-mag href="https://calendly.com/0xzahra" target="_blank" rel="noopener"><span>book a call</span></a>
+   <a class="mag btn" data-mag href="https://calendly.com/0xzahra" target="_blank" rel="noopener" data-book><span>Book a call</span></a>
+   <a class="btn" href="mailto:usmanzahra19@gmail.com">Email Zahrah ↗</a>
    <a class="mag btn" data-mag href="https://www.linkedin.com/in/zahra-usman-34a1a437b/" target="_blank" rel="noopener"><span>linkedin</span></a>
    <a class="mag btn" data-mag href="https://linktr.ee/0xzahra" target="_blank" rel="noopener"><span>linktree</span></a>
    <a class="mag btn" data-mag href="https://ud.me/zahrah.nft" target="_blank" rel="noopener"><span>send a gift</span></a>
@@ -115,17 +126,24 @@
    <a class="mag soc" data-mag href="https://www.facebook.com/0xzahra" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
    <a class="mag soc" data-mag href="https://www.tumblr.com/blog/zahrausman" target="_blank" rel="noopener" aria-label="Tumblr" title="Tumblr"><svg aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.051 9.941 0 9.999 0h3.517v6.114h4.801v3.633h-4.82v7.47c.016 1.001.375 2.371 2.207 2.371h.09c.631-.02 1.486-.205 1.936-.419l1.156 3.425c-.436.636-2.4 1.374-4.156 1.404h-.178l.011.002z"/></svg></a>
   </nav>
-  <p class="mono foot">© <span id="yr"></span> 0xarewah · ZAHRAH · building at the intersection of people, words &amp; onchain</p>
- </section>
+  <p class="mono foot">© 2026 0xarewah · ZAHRAH · building at the intersection of people, words &amp; onchain</p>
+ </div></section>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/img.js"></script>
-<script src="js/main.js"></script>
+<dialog id="booking" aria-labelledby="book-title">
+ <div class="dialog-head"><div><p class="eyebrow">CALENDLY / ZAHRAH</p><h2 id="book-title">Book a call</h2></div><button type="button" class="theme" data-close aria-label="Close booking">×</button></div>
+ <p><a class="btn" href="https://calendly.com/0xzahra" target="_blank" rel="noopener">Open Calendly in a new tab ↗</a></p>
+ <div class="booking-frame"></div>
+</dialog>
+<dialog id="district-detail" aria-labelledby="district-title">
+ <div class="dialog-head"><div><p class="eyebrow">FEATURED WORK / GRIND DISTRICT</p><h2 id="district-title">Learn by doing.</h2></div><button type="button" class="theme" data-close aria-label="Close project details">×</button></div>
+ <p>Grind District is a free browser-based 3D city. Explore careers, practise with simulated money, and turn lessons you’ve passed into proof for your CV. No download or wallet needed to start.</p>
+ <div class="links"><a class="btn solid" href="https://www.grinddistrict.app/" target="_blank" rel="noopener">Play Grind District ↗</a></div>
+</dialog>
+<dialog id="project-preview" aria-labelledby="preview-title">
+ <div class="dialog-head"><div><p class="eyebrow" id="preview-label">SELECTED WORK</p><h2 id="preview-title"></h2></div><button type="button" class="theme" data-close aria-label="Close project preview">×</button></div>
+ <img id="preview-image" alt="" width="640" height="400" hidden>
+ <p id="preview-description"></p>
+ <div class="links"><a class="btn solid" id="preview-link" target="_blank" rel="noopener">Open project ↗</a></div>
+</dialog>
 <script src="js/voice.js" defer></script>
-<button class="theme-tog" id="themeTog" type="button" aria-label="Switch to light theme" title="Toggle theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
-<script>(function(){var d=document.documentElement,b=document.getElementById("themeTog");function s(){var l=d.getAttribute("data-theme")==="light";b.setAttribute("aria-label",l?"Switch to dark theme":"Switch to light theme");b.setAttribute("aria-pressed",l?"true":"false")}s();b.addEventListener("click",function(){var t=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}s()})})()</script>
-<script>(function(){var g=document.querySelector(".shop-grid");if(!g)return;g.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var m=g.scrollWidth-g.clientWidth;if(m<2)return;var l=g.scrollLeft;if((e.deltaY>0&&l<m-1)||(e.deltaY<0&&l>1)){e.preventDefault();g.scrollLeft=l+e.deltaY}},{passive:false})})()</script>
 </body></html>
