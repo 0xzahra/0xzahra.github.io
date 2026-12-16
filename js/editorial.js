@@ -8,7 +8,11 @@
   const cards=[...d.querySelectorAll('[data-project]')];
   const booking=d.querySelector('#booking');
   const preview=d.querySelector('#project-preview');
-  for(const dialog of [booking,preview]){
+  const cv=d.querySelector('#cv-preview');
+  const reel=d.querySelector('#preview-reel');
+  const demo=d.querySelector('#preview-demo');
+  preview.addEventListener('close',()=>{ if(!reel.hidden)reel.pause(); });
+  for(const dialog of [booking,preview,cv]){
     dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{
       if(event.target!==dialog)return;
@@ -34,6 +38,12 @@
       booking.showModal();
     });
 
+    const cvLink=d.querySelector('[data-cv]');
+    if(cvLink&&typeof cv.showModal==='function')cvLink.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();cv.showModal();
+    });
+
     cards.forEach(c=>c.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();
@@ -43,8 +53,11 @@
       const source=c.querySelector('img'), image=preview.querySelector('#preview-image');
       const featured=c.dataset.project==='grind-district';
       if(featured) preview.querySelector('#preview-description').textContent='Explore a free 3D city, try career skills, and practise with play money. Pass lessons to build a CV from what you learn. No download or wallet needed to start.';
-      image.hidden=!source;
-      if(source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
+      reel.hidden=!featured; demo.hidden=!featured;
+      if(featured&&!reel.getAttribute('src'))reel.src='img/previews/grind-district-current-lesson.mp4';
+      if(!featured&&!reel.paused)reel.pause();
+      image.hidden=featured||!source;
+      if(!featured&&source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
       const visit=preview.querySelector('#preview-link');
       visit.href=c.href; visit.textContent=featured?'Play Grind District ↗':'Open project ↗';
       preview.showModal();
