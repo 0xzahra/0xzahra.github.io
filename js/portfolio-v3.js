@@ -8,11 +8,9 @@
   const panel=d.querySelector('.work-tools');
   const cards=[...d.querySelectorAll('.reel-track .panel')];
   panel.hidden=false;
-  const detail=d.querySelector('[data-detail]');
   const booking=d.querySelector('#booking');
-  const district=d.querySelector('#district-detail');
   const preview=d.querySelector('#project-preview');
-  for(const dialog of [booking,district,preview]){
+  for(const dialog of [booking,preview]){
     dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{
       if(event.target!==dialog)return;
@@ -37,25 +35,32 @@
       }
       booking.showModal();
     });
-    detail.hidden=false;
-    detail.addEventListener('click',()=>district.showModal());
-    cards.filter(c=>!c.classList.contains('featured')).forEach(c=>c.addEventListener('click',event=>{
+
+    cards.forEach(c=>c.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();
       preview.querySelector('#preview-title').textContent=c.querySelector('h3').textContent;
       preview.querySelector('#preview-description').textContent=c.querySelector('p').textContent.replace(/\s*↗$/,'');
       preview.querySelector('#preview-label').textContent=c.querySelector('.badge')?.textContent||'Selected work';
       const source=c.querySelector('img'), image=preview.querySelector('#preview-image');
+      const art=preview.querySelector('#preview-art'), featured=c.dataset.project==='grind-district';
+      art.hidden=!featured;
+      art.replaceChildren();
+      if(featured){
+        art.append(c.querySelector('.district-art').cloneNode(true));
+        preview.querySelector('#preview-description').textContent='Explore a free 3D city, try career skills and practise with play money. Pass lessons to build a CV from what you learn. No download or wallet needed to start.';
+      }
       image.hidden=!source;
       if(source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
-      preview.querySelector('#preview-link').href=c.href;
+      const visit=preview.querySelector('#preview-link');
+      visit.href=c.href; visit.textContent=featured?'Play Grind District ↗':'Open project ↗';
       preview.showModal();
     }));
   }
   panel.addEventListener('click',e=>{
     const b=e.target.closest('button[data-filter]'); if(!b)return;
     for(const button of panel.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===b));
-    detail.hidden=!(typeof district.showModal==='function' && ['all','apps'].includes(b.dataset.filter));
+
     for(const c of cards){
       const type=c.matches('.featured,[href*="netlify.app"]')?'apps':c.matches('.cv')?'profile':'agents';
       c.hidden=b.dataset.filter!=='all'&&b.dataset.filter!==type;
