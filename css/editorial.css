@@ -61,3 +61,34 @@ body{background:var(--bg)}
  .index-list .badge{font-size:.64rem;max-width:12ch}
 }
 @media(prefers-reduced-motion:reduce){.editorial-orbit,.feature-media img,.editorial-link span{transform:none!important}}
+
+/* A tailored type hierarchy and a quieter metal-and-ink finish. */
+:root{--brass:#d9b981;--fine:#d9b98157;--hero-glow:#253329;--head-line:#c8d4ca3d}
+:root[data-theme=light]{--brass:#765321;--fine:#76532158;--hero-glow:#e8e2d0;--head-line:#384b3a3f}
+.site-head{border-radius:.55rem;border-color:var(--head-line);box-shadow:0 8px 32px #0001}
+.site-head nav a{font-size:.93rem;font-weight:720}
+.wordmark span{font-weight:720}
+.hero .eyebrow,.section-top .eyebrow,.about-copy .eyebrow,.contact-copy .eyebrow{color:var(--brass);font-weight:800}
+.hero h1{font-weight:700;letter-spacing:-.083em;text-wrap:balance}
+.hero-line,.hero-line em{font-weight:700}
+.hero-line{letter-spacing:-.055em}
+.editorial-orbit{inset:10% 2% 9%;border:0;background:radial-gradient(ellipse,var(--hero-glow),transparent 69%)}
+.hero-dial{position:absolute;z-index:-1;width:87%;height:89%;inset:5.5% 6.5%;stroke:var(--fine);stroke-width:1;fill:none;pointer-events:none;transform:translateY(var(--drift,0px));overflow:visible}
+.hero-dial .dial-pin{fill:var(--brass);stroke:none}
+.editorial-link,.btn,.work-index summary{font-weight:760;font-size:1rem;min-height:46px}
+.btn.solid{color:#fff9eb;background:#285238;border:1px solid #5e8b61;border-radius:.4rem;box-shadow:inset 0 1px #ffffff24}
+.btn.solid:is(:hover,:focus-visible){background:#356748;color:#fff9eb;border-color:var(--brass)}
+[data-theme=light] .btn.solid{background:#20452e;border-color:#20452e}
+[data-theme=light] .btn.solid:is(:hover,:focus-visible){background:#315e40;border-color:var(--brass)}
+.section-top h2,.about-copy h2,.contact-copy h2,.editorial-feature h3,.dialog-head h2{font-weight:700}
+.section-top h2 em,.about-copy h2 em,.contact-copy h2 em{font-weight:inherit}
+.reel .editorial-feature{border-radius:.6rem;border-color:var(--head-line)}
+.editorial-feature .featured-copy{background:linear-gradient(135deg,var(--panel),transparent 75%)}
+.editorial-feature .featured-copy p,.about-copy>p:not(.eyebrow),#preview-description{font-weight:500}
+.contact-nav{gap:0;max-width:28rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--edge);margin-top:1.6rem}
+.social-profile{min-height:48px;display:inline-flex;align-items:center;gap:.7rem;padding:.55rem .45rem;color:var(--ink);font-weight:720}
+.social-profile:nth-child(n+3){border-top:1px solid var(--edge)}
+.social-profile svg{flex:none;width:1.04rem;height:1.04rem;color:var(--brass)}
+.social-profile:is(:hover,:focus-visible){color:var(--accent);background:var(--panel);text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:420px){.site-head nav a{font-size:.83rem}.hero h1{font-size:clamp(3.85rem,15.5vw,4.7rem)}}
+@media(prefers-reduced-motion:reduce){.hero-dial{transform:none}}
