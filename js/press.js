@@ -1,10 +1,56 @@
 (() => {
   const d=document, root=d.documentElement;
-  const toggle=d.querySelector('.theme');
-  const showTheme=(t)=>{root.dataset.theme=t;toggle.setAttribute('aria-pressed',String(t==='light'));toggle.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');};
+  const header=d.querySelector('.site-head');
+  const toggle=header.querySelector('.theme');
+  const showTheme=t=>{
+    root.dataset.theme=t;
+    toggle.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');
+    toggle.querySelector('.theme-label').textContent=t==='light'?'Dark mode':'Light mode';
+    d.querySelector('meta[name="theme-color"]').content=t==='light'?'#f3efe4':'#17201b';
+  };
   let pref;try{pref=localStorage.getItem('theme')}catch{}
   showTheme(pref==='dark'?'dark':'light');toggle.hidden=false;
   toggle.addEventListener('click',()=>{const t=root.dataset.theme==='light'?'dark':'light';showTheme(t);try{localStorage.setItem('theme',t)}catch{}});
+
+  // Keep the plain links available on desktop and without JavaScript.
+  const narrow=matchMedia('(max-width:720px)');
+  const menu=header.querySelector('#menu-toggle');
+  const options=header.querySelector('#site-options');
+  const menuOpen=()=>menu.getAttribute('aria-expanded')==='true';
+  function setMenu(open){
+    menu.hidden=!narrow.matches;
+    menu.setAttribute('aria-expanded',String(open));
+    menu.querySelector('span').textContent=open?'Close':'Menu';
+    options.hidden=narrow.matches&&!open;
+  }
+  setMenu(false);
+  narrow.addEventListener('change',()=>{
+    const focused=options.contains(d.activeElement);
+    setMenu(false);
+    if(focused&&narrow.matches)menu.focus({preventScroll:true});
+  });
+  menu.addEventListener('click',()=>setMenu(!menuOpen()));
+  header.addEventListener('keydown',event=>{
+    if(menuOpen()&&event.key==='Escape'){
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  options.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link||!menuOpen()||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const section=d.querySelector(link.hash);
+    setMenu(false);
+    if(section){
+      section.tabIndex=-1;
+      section.focus({preventScroll:true});
+    }
+  });
+  for(const type of ['click','focusin']){
+    d.addEventListener(type,event=>{
+      if(menuOpen()&&!header.contains(event.target))setMenu(false);
+    });
+  }
   const cards=[...d.querySelectorAll('[data-project]')];
   const booking=d.querySelector('#booking');
   const preview=d.querySelector('#project-preview');
@@ -58,7 +104,7 @@
       image.hidden=featured||!source;
       if(!featured&&source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
       const visit=preview.querySelector('#preview-link');
-      visit.href=featured?'https://www.grinddistrict.app/':c.href; visit.firstChild.textContent=featured?'Play Grind District ':'Open project ';
+      visit.href=featured?'https://www.grinddistrict.app/':c.href; visit.firstChild.textContent=featured?'Play Grind District ':(c.dataset.action||'Open project')+' ';
       preview.showModal();
       if(featured){
         reel.currentTime=0;
