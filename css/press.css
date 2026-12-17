@@ -170,3 +170,31 @@ dialog{color:var(--ink);background:var(--panel);border:1px solid var(--rule);pad
   .app-list .project-row{margin-bottom:.3rem}
   .index-list{grid-template-columns:minmax(0,1fr)}
 }
+
+/* The incorporation record uses the same paper palette as the portfolio. */
+html:has(#company-certificate[open]){overflow:hidden;scroll-behavior:auto}
+#company-certificate{width:min(94vw,870px);max-width:none}
+#company-certificate .dialog-head h2{font-size:clamp(1.85rem,5.9vw,3.2rem);margin-bottom:.65em}
+#company-certificate .dialog-head .eyebrow{margin-bottom:0}
+.certificate-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"details document";gap:clamp(1rem,3.5vw,2.25rem);align-items:start}
+.certificate-meta{grid-area:details;display:grid;gap:.75rem;color:var(--quiet)}
+.certificate-meta p{margin:0}
+.certificate-meta .certificate-company{font:700 clamp(1.65rem,4vw,2.85rem)/1.06 var(--serif);color:var(--ink);letter-spacing:-.05em}
+.certificate-rc{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem}
+.certificate-rc p{padding:.42rem .62rem;border:1px solid var(--rule);border-radius:3px;color:var(--ink);font-size:.92rem;font-variant-numeric:tabular-nums;user-select:all;white-space:nowrap}
+.certificate-rc .edition-button{min-height:44px;font-size:.8rem;padding-inline:.68rem;cursor:pointer}
+.certificate-status:empty{display:none}
+.certificate-status{font-size:.88rem}
+.certificate-page{grid-area:document;background:#fff;border:1px solid var(--rule);box-shadow:0 3px 18px #11181122}
+.certificate-page img{width:100%;height:auto}
+.certificate-links{gap:.65rem}
+@media(max-width:620px){
+  #company-certificate{position:fixed;inset:0;width:calc(100% - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:1rem;overscroll-behavior:contain}
+  #company-certificate .dialog-head{position:sticky;z-index:1;top:-1rem;background:var(--panel);padding:.95rem 1rem .65rem;margin:-1rem -1rem .8rem;border-bottom:1px solid var(--rule)}
+  #company-certificate .dialog-head h2{margin-bottom:0}
+  #company-certificate .theme{-webkit-tap-highlight-color:transparent}
+  .certificate-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"document" "details"}
+  .certificate-page{justify-self:center;width:min(100%,calc(53dvh * 1061 / 1364))}
+  .certificate-links{align-items:stretch}
+  .certificate-links .edition-button{font-size:.82rem}
+}

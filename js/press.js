@@ -55,10 +55,11 @@
   const booking=d.querySelector('#booking');
   const preview=d.querySelector('#project-preview');
   const cv=d.querySelector('#cv-preview');
+  const certificate=d.querySelector('#company-certificate');
   const reel=d.querySelector('#preview-reel');
   const demo=d.querySelector('#preview-demo');
   preview.addEventListener('close',()=>{ if(!reel.hidden)reel.pause(); });
-  for(const dialog of [booking,preview,cv]){
+  for(const dialog of [booking,preview,cv,certificate]){
     dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{
       if(event.target!==dialog)return;
@@ -66,6 +67,32 @@
       if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom)dialog.close();
     });
   }
+  if(typeof certificate.showModal==='function'){
+    const link=d.querySelector('[data-certificate]');
+    const copy=certificate.querySelector('[data-copy-rc]');
+    const status=certificate.querySelector('.certificate-status');
+    const image=certificate.querySelector('[data-certificate-image]');
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      if(!image.hasAttribute('src'))image.src=link.href;
+      status.textContent='';
+      certificate.showModal();
+    });
+    if(navigator.clipboard?.writeText){
+      copy.hidden=false;
+      copy.addEventListener('click',async ()=>{
+        try{
+          await navigator.clipboard.writeText(certificate.querySelector('.certificate-rc strong').textContent);
+          status.textContent='RC copied.';
+        }catch{
+          status.textContent='Couldn’t copy. Select and copy the number shown.';
+        }
+      });
+    }
+  }
+
   if(typeof booking.showModal==='function'&&typeof preview.showModal==='function'){
     const book=d.querySelector('[data-book]');
     if(book)book.addEventListener('click',event=>{
