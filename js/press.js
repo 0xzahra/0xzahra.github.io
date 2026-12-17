@@ -72,13 +72,24 @@
     const copy=certificate.querySelector('[data-copy-rc]');
     const status=certificate.querySelector('.certificate-status');
     const image=certificate.querySelector('[data-certificate-image]');
+    const first=certificate.querySelector('[data-close]');
+    const last=certificate.querySelector('.certificate-links a:last-child');
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();
       if(!image.hasAttribute('src'))image.src=link.href;
       status.textContent='';
+      // Cancel any in-flight smooth anchor scroll before locking the viewport.
+      window.scrollTo({top:window.scrollY,behavior:'instant'});
       certificate.showModal();
+    });
+    certificate.addEventListener('keydown',event=>{
+      if(event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey)return;
+      const end=event.shiftKey?first:last;
+      if(d.activeElement!==end)return;
+      event.preventDefault();
+      (event.shiftKey?last:first).focus();
     });
     if(navigator.clipboard?.writeText){
       copy.hidden=false;
