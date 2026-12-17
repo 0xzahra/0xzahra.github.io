@@ -52,15 +52,19 @@
       preview.querySelector('#preview-label').textContent=c.querySelector('.badge')?.textContent||'Selected work';
       const source=c.querySelector('img'), image=preview.querySelector('#preview-image');
       const featured=c.dataset.project==='grind-district';
-      if(featured) preview.querySelector('#preview-description').textContent='Explore a free 3D city, try career skills, and practise with play money. Pass lessons to build a CV from what you learn. No download or wallet needed to start.';
       reel.hidden=!featured; demo.hidden=!featured;
-      if(featured&&!reel.getAttribute('src'))reel.src='img/previews/grind-district-current-lesson.mp4';
+      if(featured&&!reel.getAttribute('src'))reel.src=c.href;
       if(!featured&&!reel.paused)reel.pause();
       image.hidden=featured||!source;
       if(!featured&&source){image.src=source.currentSrc||source.src;image.alt=source.alt;}
       const visit=preview.querySelector('#preview-link');
       visit.href=featured?'https://www.grinddistrict.app/':c.href; visit.firstChild.textContent=featured?'Play Grind District ':'Open project ';
       preview.showModal();
+      if(featured){
+        reel.currentTime=0;
+        // The visitor explicitly tapped Play. Native controls stay available if playback is blocked.
+        void reel.play().catch(()=>{});
+      }
     }));
   }
   const low=matchMedia('(prefers-reduced-motion: reduce)');
