@@ -212,3 +212,5 @@ html:has(#company-certificate[open]){overflow:hidden;scroll-behavior:auto}
 /* The opening screen is one story, not a partial next section. */
 @media(min-width:721px){.hero{min-height:max(620px,calc(100svh - 72px))}}
 @media(max-width:720px){.hero{min-height:calc(100svh - 60px);grid-template-rows:auto 1fr;align-content:center;align-items:center}.hero-art{align-self:center;justify-self:center;width:min(77%,290px);margin:0}.hero-art img{max-height:min(36svh,315px)}}
+/* Keep the cutout mask aligned to the source aspect ratio when height-constrained. */
+.hero-art img{width:auto;height:auto;max-width:100%;justify-self:center;object-fit:contain}
