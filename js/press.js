@@ -172,3 +172,91 @@
   const queue=()=>{if(!raf)raf=requestAnimationFrame(paint);};
   addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('load',queue,{once:true});low.addEventListener('change',queue);queue();
 })();
+
+
+(() => {
+  const d = document, root = d.documentElement;
+  const low = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Scroll-driven portrait parallax and a slight scale settle.
+  const portrait = d.querySelector('.hero-art img');
+  const hero = d.querySelector('.hero');
+  let praf = 0;
+  function paintPortrait() {
+    praf = 0;
+    if (!portrait || !hero) return;
+    if (low.matches) { portrait.style.removeProperty('--portrait-y'); portrait.style.removeProperty('--portrait-s'); return; }
+    const h = hero.offsetHeight || 1;
+    const t = Math.max(0, Math.min(1, scrollY / h));
+    portrait.style.setProperty('--portrait-y', (t * 46).toFixed(1) + 'px');
+    portrait.style.setProperty('--portrait-s', (1 - t * 0.06).toFixed(3));
+  }
+  const queuePortrait = () => { if (!praf) praf = requestAnimationFrame(paintPortrait); };
+  addEventListener('scroll', queuePortrait, { passive: true });
+  addEventListener('resize', queuePortrait, { passive: true });
+  low.addEventListener('change', queuePortrait);
+  paintPortrait();
+
+  // Masked heading reveals and soft section reveals.
+  const masks = [...d.querySelectorAll('main h2')];
+  const blocks = [...d.querySelectorAll('.conversion-friction p, .method-list li, .project-deck, .project-sample, .agent, .studio-credit, .prototype-grid > *, .evidence-list article, .shop-note, .shop-item, .about-art, .about-copy > p:not(.kicker), .about-links, .faq-stack details, .contact-prompt, .contact-actions')];
+  masks.forEach(el => el.classList.add('reveal-mask'));
+  blocks.forEach(el => el.classList.add('reveal'));
+  const groups = new Map();
+  blocks.forEach(el => {
+    const parent = el.parentElement;
+    const i = groups.get(parent) || 0;
+    groups.set(parent, i + 1);
+    el.style.setProperty('--reveal-delay', Math.min(i, 4) * 0.09 + 's');
+  });
+  const all = [...masks, ...blocks];
+  const showAll = () => all.forEach(el => el.classList.add('is-in'));
+  if (low.matches || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    root.classList.add('motion-ready');
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    all.forEach(el => io.observe(el));
+    // Safety net: nothing stays invisible, even if the observer never fires (print, anchor jumps, odd viewports).
+    const rescue = () => {
+      const vh = innerHeight;
+      all.forEach(el => {
+        if (el.classList.contains('is-in')) return;
+        const b = el.getBoundingClientRect();
+        if (b.top < vh && b.bottom > 0) el.classList.add('is-in');
+      });
+    };
+    addEventListener('scroll', () => requestAnimationFrame(rescue), { passive: true });
+    addEventListener('beforeprint', showAll);
+    setTimeout(() => {
+      // Anything above the fold that the observer missed becomes visible.
+      rescue();
+      all.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
+    }, 2500);
+    low.addEventListener('change', () => { if (low.matches) showAll(); });
+  }
+
+  // Shop rail: vertical wheel scrolls sideways on desktop, like the original shop reel.
+  const rail = d.querySelector('.shop-rail');
+  if (rail) {
+    rail.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.ctrlKey) return;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (max < 2) return;
+      const left = rail.scrollLeft;
+      if ((e.deltaY > 0 && left < max - 1) || (e.deltaY < 0 && left > 1)) {
+        e.preventDefault();
+        rail.scrollLeft = left + e.deltaY;
+      }
+    }, { passive: false });
+    rail.addEventListener('keydown', e => {
+      const step = Math.max(240, rail.clientWidth * 0.6);
+      if (e.key === 'ArrowRight') { rail.scrollBy({ left: step, behavior: low.matches ? 'auto' : 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -step, behavior: low.matches ? 'auto' : 'smooth' }); e.preventDefault(); }
+    });
+  }
+})();
